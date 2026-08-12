@@ -87,7 +87,7 @@ Thumbs.db
 # =============================================================
 # Docker
 # =============================================================
-.dockerignore
+# Nota: .dockerignore NAO é ignorado — deve ser versionado junto com o Dockerfile
 
 # =============================================================
 # Variáveis de ambiente e segredos

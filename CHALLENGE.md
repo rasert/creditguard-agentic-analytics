@@ -322,7 +322,7 @@ Content-Type: application/json
 | Método | Path | Descrição |
 |---|---|---|
 | `POST` | `/predict` | Inferência completa (modelo + agente) |
-| `GET` | `/predict/score-only` | Apenas o score do modelo (sem agente) |
+| `POST` | `/predict/score-only` | Apenas o score do modelo (sem acionar o agente) |
 | `GET` | `/health` | Health check básico |
 | `GET` | `/metrics` | Métricas de uso (total de requests, latência p50/p95) |
 | `GET` | `/docs` | Swagger UI automático |
@@ -349,7 +349,8 @@ FROM python:3.12-slim AS runtime
 ```yaml
 services:
   api:          # FastAPI — porta 8000
-  drift-report: # Script Evidently AI que gera relatório HTML
+  drift-report: # Script Evidently AI que gera relatório HTML de drift
+  # Opcional: adicionar Grafana + Prometheus para métricas de infra se quiser ir além do mínimo
 ```
 
 ### Monitoramento de Drift (Evidently AI)
