@@ -25,8 +25,8 @@ format: ## Formata o código com ruff
 format-check: ## Verifica formatação sem alterar arquivos (usado no CI)
 	uv run ruff format --check src/ tests/
 
-typecheck: ## Executa mypy (type checking)
-	uv run mypy src/
+typecheck: ## Executa pyrefly (type checking)
+	uv run pyrefly check src/
 
 # =============================================================
 # Testes
@@ -89,7 +89,6 @@ docker-down: ## Para a stack
 clean: ## Remove artefatos gerados (cache, coverage, etc.)
 	find . -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null || true
 	find . -type d -name .pytest_cache -exec rm -rf {} + 2>/dev/null || true
-	find . -type d -name .mypy_cache -exec rm -rf {} + 2>/dev/null || true
 	find . -type d -name .ruff_cache -exec rm -rf {} + 2>/dev/null || true
 	find . -type d -name htmlcov -exec rm -rf {} + 2>/dev/null || true
 	rm -f .coverage coverage.xml

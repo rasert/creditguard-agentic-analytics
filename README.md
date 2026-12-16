@@ -174,7 +174,7 @@ demanda via API. Ele deve:
 - **Monitoramento de data drift** com Evidently AI:
   - Relatório de drift comparando distribuição de features em produção vs. treino
   - Pelo menos 1 métrica de drift monitorada com alerta configurado
-- CI/CD com **GitHub Actions**: lint (ruff), type check (mypy), testes (pytest)
+- CI/CD com **GitHub Actions**: lint (ruff), type check (pyrefly), testes (pytest)
 
 **Entregável:** `Dockerfile`, `docker-compose.yml`, `.github/workflows/ci.yml` funcional
 
@@ -190,7 +190,7 @@ antes de considerar o desafio concluído:
 | Critério | Peso |
 |---|---|
 | Arquitetura modular e Clean Architecture (`src/domain`, `src/pipeline`, etc.) | 8 pts |
-| Type hints completos e mypy sem erros | 5 pts |
+| Type hints completos e pyrefly sem erros | 5 pts |
 | Testes unitários com cobertura ≥ 70% (`pytest`, `pytest-cov`) | 7 pts |
 | Formatação com `ruff` sem warnings e `pyproject.toml` configurado | 5 pts |
 
@@ -236,7 +236,7 @@ antes de considerar o desafio concluído:
 creditguard-agentic-analytics/
 ├── .github/
 │   └── workflows/
-│       └── ci.yml                # CI: ruff + mypy + pytest
+│       └── ci.yml                # CI: ruff + pyrefly + pytest
 ├── data/
 │   └── README.md                 # Instruções de download do dataset
 ├── notebooks/
@@ -254,7 +254,7 @@ creditguard-agentic-analytics/
 │   └── evals/                    # Harness de avaliação do agente
 ├── Dockerfile                    # Build multi-stage
 ├── docker-compose.yml            # Stack completa
-├── pyproject.toml                # uv + ruff + mypy + pytest
+├── pyproject.toml                # uv + ruff + pyrefly + pytest
 ├── Makefile                      # Targets de conveniência (lint, test, run)
 └── README.md                     # Este arquivo
 ```

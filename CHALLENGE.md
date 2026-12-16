@@ -386,7 +386,7 @@ Relatório completo salvo em: reports/drift_report.html
 - **Python 3.12+** obrigatório
 - **`uv`** para gerenciamento de dependências e ambientes virtuais
 - **`ruff`** para linting e formatação (linha máxima: 100 chars)
-- **`mypy`** para type checking (modo strict nas configurações do `pyproject.toml`)
+- **`pyrefly`** para type checking (configurado no `pyproject.toml`)
 - Todas as funções públicas devem ter **docstrings** (formato Google ou NumPy)
 
 ### Testes
