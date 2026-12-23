@@ -22,7 +22,7 @@ dependencies = [
     # Agente LangGraph
     "langgraph>=0.2.0",
     "langchain>=0.3.0",
-    "langchain-openai>=0.2.0",   # troque pelo provider de sua preferência
+    "langchain-ollama>=0.2.0",
 
     # API
     "fastapi>=0.115.0",
