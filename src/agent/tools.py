@@ -8,6 +8,15 @@ from src.agent.schemas import AgentConfig
 
 
 def create_agent_tools(config: AgentConfig) -> tuple[BaseTool, BaseTool]:
+    """Cria as ferramentas de histórico DuckDB e explicação SHAP injetando configuração.
+
+    Args:
+        config: Configuração imutável com os caminhos do DuckDB e do Parquet de predições.
+
+    Returns:
+        Tupla contendo ``(query_client_history, read_shap_explanation)``.
+    """
+
     @tool
     def query_client_history(client_id: int) -> str:
         """Consulta o DuckDB para recuperar o perfil legível do cliente."""
@@ -69,7 +78,7 @@ def create_agent_tools(config: AgentConfig) -> tuple[BaseTool, BaseTool]:
         ]
         for item in factors:
             impact = "aumenta risco" if item["direction"] == "risk" else "reduz risco"
-            lines.append(f"- {item['feature']}: {float(item['shap_value']):+.4f}({impact})")
+            lines.append(f"- {item['feature']}: {float(item['shap_value']):+.4f} ({impact})")
         return "\n".join(lines)
 
     return query_client_history, read_shap_explanation

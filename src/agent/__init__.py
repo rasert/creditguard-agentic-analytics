@@ -1,3 +1,4 @@
+from .graph import build_audit_graph
 from .schemas import (
     AgentConfig,
     AuditState,
@@ -5,6 +6,7 @@ from .schemas import (
     PredictionResult,
     ShapFeatureImpact,
 )
+from .tools import create_agent_tools
 
 __all__ = [
     "AgentConfig",
@@ -12,4 +14,6 @@ __all__ = [
     "AuditVerdict",
     "PredictionResult",
     "ShapFeatureImpact",
+    "build_audit_graph",
+    "create_agent_tools",
 ]
